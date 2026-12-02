@@ -25,6 +25,7 @@ targets:
       - Shared
       - Rules/manifest.json   # 同梱ルールの版（取得版と比べる）
       - Rules/LICENSE-GPLv3.txt
+      - Config/PrivacyInfo.xcprivacy
     entitlements:
       path: Config/App.entitlements
       properties:
@@ -38,6 +39,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_CFBundleDisplayName: もぐもぐ
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
     dependencies:
       - target: ContentBlocker
 
@@ -47,6 +49,7 @@ targets:
     sources:
       - ContentBlocker
       - Shared
+      - Config/PrivacyInfo.xcprivacy
       - Rules/ads.json
     entitlements:
       path: Config/ContentBlocker.entitlements

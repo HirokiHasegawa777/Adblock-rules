@@ -23,6 +23,7 @@ targets:
       - path: App
         excludes: [DNSManager.swift, DNSSettingsManager.swift]
       - Rules/LICENSE-GPLv3.txt
+      - Config/PrivacyInfo.xcprivacy
       - Shared
     settings:
       base:
@@ -33,6 +34,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_CFBundleDisplayName: もぐもぐ
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
     dependencies:
       - target: ContentBlocker
 
@@ -42,6 +44,7 @@ targets:
     sources:
       - ContentBlocker
       - Shared
+      - Config/PrivacyInfo.xcprivacy
       - Rules/ads.json
     settings:
       base:

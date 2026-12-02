@@ -52,7 +52,10 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 - 名前: App Store 名「もぐもぐ広告ブロック」（2026-12-02 時点で日本の App Store に同名なし）、ホーム画面名「もぐもぐ」
 - アイコン: ハムスターが「AD」をかじる。原本 `design/icon.svg` → `design/icon-1024.png`（不透明）→ `App/Assets.xcassets/AppIcon`
   PNG の再生成は WKWebView で SVG を描画する Swift スクリプトで行った（Mac に rsvg 等は無い）
-- 残り: 説明文・スクショ、App Store Connect 登録
+- 掲載文: `design/appstore.md`、スクショ: `design/screenshots/`、サポート: docs/support.html
+- 提出: `xcodegen --spec project.yml` → `xcodebuild -scheme AdBlock -configuration Release -destination 'generic/platform=iOS' -archivePath build/AdBlock.xcarchive -allowProvisioningUpdates archive`
+  → `xcodebuild -exportArchive -archivePath build/AdBlock.xcarchive -exportOptionsPlist Config/ExportOptions.plist -allowProvisioningUpdates`（アップロードまで行う）
+  提出前に CURRENT_PROJECT_VERSION を上げる。PrivacyInfo.xcprivacy（UserDefaults: CA92.1/1C8F.1）同梱
 
 ## 注意
 - AdGuard フィルターは GPLv3。公開前にライセンス表記を確認
