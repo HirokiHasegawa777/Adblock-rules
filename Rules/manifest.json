@@ -1,0 +1,17 @@
+{
+  "version": 1796147726,
+  "files": {
+    "ads.json": {
+      "sha256": "9c11846112e58a040e561b3e60a50eda556a8a1f9391f85bfe52e0c5b1b56db0",
+      "size": 18335216
+    },
+    "dns_blocklist.txt": {
+      "sha256": "3ab21930ceffe3bbe15b4e8f93a7fb2714cb3af0a43c2a4d8b612c32fba2b06e",
+      "size": 4191551
+    }
+  },
+  "counts": {
+    "ads": 135017,
+    "dns": 198246
+  }
+}

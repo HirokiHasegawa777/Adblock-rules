@@ -1,0 +1,18 @@
+! サンプル（動作確認用）。本番は公開フィルターリストを filters/ に置いて変換する
+||doubleclick.net^$third-party
+||googlesyndication.com^$third-party
+||googleadservices.com^
+||adservice.google.com^
+||amazon-adsystem.com^$third-party
+||adnxs.com^$third-party
+||criteo.com^$third-party
+||taboola.com^$third-party
+||outbrain.com^$third-party
+||i-mobile.co.jp^$third-party
+||microad.jp^$third-party
+||fout.jp^$third-party
+##.adsbygoogle
+##ins.adsbygoogle
+###ad-banner
+##.ad-banner
+##div[id^="google_ads_"]

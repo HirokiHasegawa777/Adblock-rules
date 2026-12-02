@@ -1,0 +1,6 @@
+*.xcodeproj
+xcuserdata/
+build/
+# 取得したフィルター原本（CIで毎回取得する）
+filters/adguard_*.txt
+.DS_Store

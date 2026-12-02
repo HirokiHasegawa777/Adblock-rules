@@ -1,0 +1,174 @@
+import SwiftUI
+import SafariServices
+
+struct ContentView: View {
+    @State private var ads = Shared.adsEnabled
+    @State private var sns = Shared.snsHidden
+    @State private var whitelist = Shared.whitelist
+    @State private var extensionOn: Bool? = nil
+    @State private var safariError: String?
+    #if FULL
+    @State private var dnsAllow = Shared.dnsAllowlist
+    @State private var blockedCount = Shared.blockedCount
+    @StateObject private var dns = DNSManager()
+    @State private var rulesVersion = RuleUpdater.currentVersion
+    @State private var rulesChecked = RuleUpdater.lastChecked
+    @State private var updating = false
+    @State private var updateMessage: String?
+    #endif
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Safari広告ブロック") {
+                    switch extensionOn {
+                    case .some(true):
+                        Label("Safariで有効です", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                    case .some(false):
+                        Label("Safariで未有効", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                        Text("設定 → アプリ → Safari → 拡張機能 から本アプリを許可してください。").font(.footnote)
+                    case nil:
+                        ProgressView()
+                    }
+                    if let safariError {
+                        Text(safariError).font(.footnote).foregroundStyle(.red)
+                    }
+                    if Shared.hasSharedSettings {
+                        Toggle("広告をブロック", isOn: $ads).onChange(of: ads) { Shared.adsEnabled = $0; reloadSafari() }
+                        Toggle("SNSボタンを非表示", isOn: $sns).onChange(of: sns) { Shared.snsHidden = $0; reloadSafari() }
+                    } else {
+                        Button("ルールを再読み込み") { reloadSafari() }
+                    }
+                }
+
+                #if FULL
+
+                Section {
+                    Toggle("DNSブロック", isOn: Binding(
+                        get: { dns.isOn },
+                        set: { on in Task { await dns.setEnabled(on) } }
+                    ))
+                    LabeledContent("状態", value: dns.statusText)
+                    LabeledContent("ブロック数", value: "\(blockedCount)")
+                    if let msg = dns.errorMessage {
+                        Text(msg).font(.footnote).foregroundStyle(.red)
+                    }
+                } header: {
+                    Text("DNSブロック（Safari以外のアプリ）")
+                } footer: {
+                    Text("判定はすべて端末内で行い、閲覧先を外部に送信しません。初回は「VPN構成の追加」を許可してください。")
+                }
+
+                Section {
+                    LabeledContent("ルールの版", value: Self.format(rulesVersion))
+                    LabeledContent("最終確認", value: rulesChecked.map(Self.dateText) ?? "—")
+                    Button {
+                        Task { await updateRules(force: true) }
+                    } label: {
+                        if updating { ProgressView() } else { Text("今すぐ更新") }
+                    }
+                    .disabled(updating)
+                    if let msg = updateMessage {
+                        Text(msg).font(.footnote).foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("ブロックルール")
+                } footer: {
+                    Text("アプリを開いたときに自動で確認します（6時間ごと）。")
+                }
+
+                DomainListSection(title: "Safariホワイトリスト", items: $whitelist) {
+                    Shared.whitelist = $0; reloadSafari()
+                }
+                DomainListSection(title: "DNS許可リスト", items: $dnsAllow) {
+                    Shared.dnsAllowlist = $0; dns.reloadAllowlist()
+                }
+                #endif
+            }
+            .navigationTitle("AdBlock")
+            .onAppear { refresh(); reloadSafari() }
+            .onChange(of: phase) { if $0 == .active { refresh() } }
+            #if FULL
+            .task(id: phase) { if phase == .active { await updateRules(force: false) } }
+            #endif
+        }
+    }
+
+    #if FULL
+    private func updateRules(force: Bool) async {
+        guard !updating else { return }
+        updating = true
+        defer {
+            updating = false
+            rulesVersion = RuleUpdater.currentVersion
+            rulesChecked = RuleUpdater.lastChecked
+        }
+        do {
+            if try await RuleUpdater.update(force: force) {
+                reloadSafari()
+                dns.reloadList()
+                updateMessage = "最新のルールに更新しました"
+            } else if force {
+                updateMessage = "すでに最新です"
+            }
+        } catch {
+            if force { updateMessage = error.localizedDescription }
+        }
+    }
+
+    private static func format(_ version: Int) -> String {
+        version > 0 ? dateText(Date(timeIntervalSince1970: TimeInterval(version))) : "同梱版"
+    }
+
+    private static func dateText(_ date: Date) -> String {
+        date.formatted(date: .abbreviated, time: .shortened)
+    }
+    #endif
+
+    private func reloadSafari() {
+        SFContentBlockerManager.reloadContentBlocker(withIdentifier: Shared.extensionID) { error in
+            DispatchQueue.main.async {
+                safariError = error.map { "ルールの読み込みに失敗: \(($0 as NSError).localizedDescription)" }
+            }
+            refresh()
+        }
+    }
+
+    private func refresh() {
+        SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: Shared.extensionID) { s, _ in
+            DispatchQueue.main.async {
+                extensionOn = s?.isEnabled ?? false
+                #if FULL
+                blockedCount = Shared.blockedCount
+                #endif
+            }
+        }
+    }
+}
+
+/// ドメインの一覧と追加欄
+struct DomainListSection: View {
+    let title: String
+    @Binding var items: [String]
+    let onChange: ([String]) -> Void
+    @State private var newDomain = ""
+
+    var body: some View {
+        Section(title) {
+            ForEach(items, id: \.self) { Text($0) }
+                .onDelete { items.remove(atOffsets: $0); onChange(items) }
+            HStack {
+                TextField("example.com", text: $newDomain)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                Button("追加") {
+                    let d = newDomain.trimmingCharacters(in: .whitespaces).lowercased()
+                    guard !d.isEmpty, !items.contains(d) else { return }
+                    items.append(d); newDomain = ""; onChange(items)
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+##.twitter-share-button
+##.fb-like
+##.line-it-button
+##.hatena-bookmark-button
+##.pocket-btn
