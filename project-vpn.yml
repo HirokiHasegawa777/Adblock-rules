@@ -1,0 +1,79 @@
+# ローカルVPN版: 端末内でDNSを判定する（DNSTunnel 拡張付き）。
+# App Store ガイドライン 5.4 により組織登録が必要な可能性があるため、標準は project.yml（AdGuard DNS 指定）。
+# 使い方: xcodegen --spec project-vpn.yml
+name: AdBlock
+options:
+  bundleIdPrefix: com.hirokihasegawa
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: NJSAZ6PY6D
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FULL VPN"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  AdBlock:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - Rules/manifest.json   # 同梱ルールの版（取得版と比べる）
+    entitlements:
+      path: Config/App-vpn.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hirokihasegawa.adblock]
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_CFBundleDisplayName: AdBlock
+    dependencies:
+      - target: ContentBlocker
+      - target: DNSTunnel
+
+  ContentBlocker:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ContentBlocker
+      - Shared
+      - Rules/ads.json
+      - Rules/sns.json
+    entitlements:
+      path: Config/ContentBlocker.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hirokihasegawa.adblock]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock.ContentBlocker
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/ContentBlocker-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: AdBlock
+
+  DNSTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - DNSTunnel
+      - Shared
+      - Rules/dns_blocklist.txt
+    entitlements:
+      path: Config/DNSTunnel.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hirokihasegawa.adblock]
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock.DNSTunnel
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/DNSTunnel-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: AdBlock DNS

@@ -1,7 +1,8 @@
 # AdBlock（iPhone専用）
 
 - **Safari広告ブロック**: コンテンツブロッカー拡張（`ContentBlocker/`）
-- **DNSブロック**: 端末内で判定するローカルVPN（`DNSTunnel/`）。DNS（198.18.0.1宛て）だけをトンネルに通し、
+- **DNSブロック**: iOS の DNS 設定に AdGuard DNS（DoH）を登録（`App/DNSSettingsManager.swift`）。
+  ローカルVPN版（`project-vpn.yml`）は端末内で判定する（`DNSTunnel/`）。DNS（198.18.0.1宛て）だけをトンネルに通し、
   広告ドメインには NXDOMAIN を返します。それ以外は上流DNS（1.1.1.1）へ転送します。通常の通信はトンネルを通りません。
 
 ## ビルド（Mac）
@@ -17,7 +18,7 @@
 
 ## iPhone側
 - Safari: 設定 → アプリ → Safari → 拡張機能 → AdBlock をオン
-- DNS: アプリで「DNSブロック」をオン → 「VPN構成の追加」を許可
+- DNS: アプリで「DNSブロック」をオン → 設定 → 一般 → VPNとデバイス管理 → DNS で「AdBlock」を選択
 
 ## ルール更新
 GitHub Actions が毎日 `tools/update_rules.py` を実行し、変更があれば `Rules/` をコミットします。

@@ -8,7 +8,11 @@ import CryptoKit
 enum RuleUpdater {
     /// manifest.json と各ルールファイルが置かれている場所（末尾の / は必須）
     static let baseURL = URL(string: "https://raw.githubusercontent.com/HirokiHasegawa777/adblock-rules/main/Rules/")!
+    #if VPN
     static let files = ["ads.json", "dns_blocklist.txt"]
+    #else
+    static let files = ["ads.json"]   // DNS は AdGuard DNS 側のリストを使う
+    #endif
     /// 自動確認の最短間隔
     static let interval: TimeInterval = 6 * 60 * 60
 

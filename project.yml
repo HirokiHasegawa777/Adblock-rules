@@ -1,5 +1,5 @@
-# 標準構成（有料 Developer Program）: App Groups + Network Extension の DNSブロック付き
-# 無料Apple ID 向けの Safari 単体版は project-free.yml
+# 標準構成（有料 Developer Program）: Safari コンテンツブロッカー + AdGuard DNS（DoH）を iOS の DNS 設定に登録
+# ローカルVPN版は project-vpn.yml、無料Apple ID 向けの Safari 単体版は project-free.yml
 name: AdBlock
 options:
   bundleIdPrefix: com.hirokihasegawa
@@ -26,7 +26,7 @@ targets:
       path: Config/App.entitlements
       properties:
         com.apple.security.application-groups: [group.com.hirokihasegawa.adblock]
-        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+        com.apple.developer.networking.networkextension: [dns-settings]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock
@@ -37,7 +37,6 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: AdBlock
     dependencies:
       - target: ContentBlocker
-      - target: DNSTunnel
 
   ContentBlocker:
     type: app-extension
@@ -58,21 +57,3 @@ targets:
         INFOPLIST_FILE: Config/ContentBlocker-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: AdBlock
 
-  DNSTunnel:
-    type: app-extension
-    platform: iOS
-    sources:
-      - DNSTunnel
-      - Shared
-      - Rules/dns_blocklist.txt
-    entitlements:
-      path: Config/DNSTunnel.entitlements
-      properties:
-        com.apple.security.application-groups: [group.com.hirokihasegawa.adblock]
-        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock.DNSTunnel
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_FILE: Config/DNSTunnel-Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: AdBlock DNS

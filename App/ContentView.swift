@@ -9,7 +9,9 @@ struct ContentView: View {
     @State private var safariError: String?
     #if FULL
     @State private var dnsAllow = Shared.dnsAllowlist
+    #if VPN
     @State private var blockedCount = Shared.blockedCount
+    #endif
     @StateObject private var dns = DNSManager()
     @State private var rulesVersion = RuleUpdater.currentVersion
     @State private var rulesChecked = RuleUpdater.lastChecked
@@ -50,14 +52,25 @@ struct ContentView: View {
                         set: { on in Task { await dns.setEnabled(on) } }
                     ))
                     LabeledContent("状態", value: dns.statusText)
+                    #if VPN
                     LabeledContent("ブロック数", value: "\(blockedCount)")
+                    #else
+                    if dns.needsSelection {
+                        Text("設定 → 一般 → VPNとデバイス管理 → DNS で「AdBlock」を選択してください。")
+                            .font(.footnote)
+                    }
+                    #endif
                     if let msg = dns.errorMessage {
                         Text(msg).font(.footnote).foregroundStyle(.red)
                     }
                 } header: {
                     Text("DNSブロック（Safari以外のアプリ）")
                 } footer: {
+                    #if VPN
                     Text("判定はすべて端末内で行い、閲覧先を外部に送信しません。初回は「VPN構成の追加」を許可してください。")
+                    #else
+                    Text("名前解決（DNS）を暗号化して AdGuard DNS に問い合わせ、広告ドメインを止めます。DNS許可リストのドメインは通常のDNSで解決します。")
+                    #endif
                 }
 
                 Section {
@@ -136,11 +149,16 @@ struct ContentView: View {
     }
 
     private func refresh() {
+        #if FULL
+        Task { await dns.load() }
+        #endif
         SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: Shared.extensionID) { s, _ in
             DispatchQueue.main.async {
                 extensionOn = s?.isEnabled ?? false
                 #if FULL
+                #if VPN
                 blockedCount = Shared.blockedCount
+                #endif
                 #endif
             }
         }

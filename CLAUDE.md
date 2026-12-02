@@ -6,7 +6,7 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 
 ## 現状（2026-12-01 Mac で実機ビルド・インストール済み）
 - Apple Developer Program **加入済み**（Team ID: NJSAZ6PY6D）。Network Extension / App Groups 利用可
-- `project.yml` = 全機能版（App Group + DNSTunnel、Swift フラグ `FULL`）。iPhone 14 にインストール確認済み
+- `project.yml` = 全機能版（App Group + AdGuard DNS 登録、Swift フラグ `FULL`）。`project-vpn.yml` = ローカルVPN版（`FULL VPN`）
 - `project-free.yml` = 予備の無料ID用 Safari 単体版（App Group 無し、SNS切替・ホワイトリスト・DNS UI を非表示）
 - Bundle ID: `com.hirokihasegawa.adblock`（拡張は `.ContentBlocker` / `.DNSTunnel`）
 
@@ -36,8 +36,10 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
    ads.json は約13.5万件/18MB（上限15万）。拡張はメモリ対策で JSON をパースせずバイト連結する。
    検証: WKContentRuleListStore で Mac 上コンパイル可能（scratchpad の compile.swift 相当を書けば再現できる）。
    アプリは読み込み失敗時に赤字でエラー表示する
-5. DNS方式の最終判断: ローカルVPN（現状、ガイドライン5.4で組織登録が要る可能性）か、
-   公開DNS（AdGuard DNS の DoH）を NEDNSSettingsManager で指定する方式か
+5. ~~DNS方式の最終判断~~ **B に決定（2026-12-02）**: `project.yml` は NEDNSSettingsManager で AdGuard DNS（DoH）を登録
+   （`App/DNSSettingsManager.swift`、entitlement `dns-settings`、DNSTunnel ターゲット無し）。DNS許可リストは
+   onDemandRules の neverConnect で実現。ローカルVPN版は `project-vpn.yml`（フラグ `FULL VPN`）で残してある。
+   公開前に: AdGuard DNS の利用条件確認、プライバシーポリシーに「DNS問い合わせは AdGuard へ」と明記
 
 ## 注意
 - AdGuard フィルターは GPLv3。公開前にライセンス表記を確認
