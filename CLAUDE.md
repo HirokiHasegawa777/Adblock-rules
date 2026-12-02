@@ -45,6 +45,12 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
    問い合わせが必要。ユーザー判断で「問い合わせが要るなら実装しない」→ **App Store 版は DNS なし（Safari のみ）**。
    DNS 版は project-dns.yml / project-vpn.yml で個人利用のみ
 
+## App Store 公開準備（2026-12-02）
+- プライバシーポリシー: `docs/privacy.html` → https://hirokihasegawa777.github.io/Adblock-rules/privacy.html （GitHub Pages、main /docs）
+  App Store のプライバシーラベルは「データの収集なし」。問い合わせ先は GitHub Issues（メールは載せない）
+- ライセンス: アプリの「このアプリについて → ライセンス」で AdGuard フィルター由来（GPLv3）を表記、全文 `Rules/LICENSE-GPLv3.txt` を同梱
+- 残り: 名前・アイコン・説明文・スクショ、SNSボタン非表示の扱い
+
 ## 注意
 - AdGuard フィルターは GPLv3。公開前にライセンス表記を確認
 - 280blocker のルール・名称・見た目はコピーしない
