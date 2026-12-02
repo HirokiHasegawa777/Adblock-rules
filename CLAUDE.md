@@ -23,8 +23,9 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 ## 次にやること
 1. ~~ID置換・ビルド~~ 済み。ビルド: `xcodegen && xcodebuild -scheme AdBlock -destination 'id=<UDID>' -allowProvisioningUpdates -derivedDataPath build build`
 2. ~~DNSブロックの実機動作確認~~ 済み（2026-12-01）。初回に原因不明のエラーが1度出たが再インストール後は正常。DNSManager はエラー時に domain/code も表示する
-4. GitHub でルール自動更新: **コードは実装済み（2026-12-02、ビルド成功・実機未確認）**。残り = 公開リポジトリ作成 → push →
-   `Shared/RuleUpdater.swift` の `baseURL`（OWNER/REPO）を置換 → 実機で「今すぐ更新」確認
+4. GitHub でルール自動更新: **稼働中（2026-12-02）**。公開リポジトリ https://github.com/HirokiHasegawa777/adblock-rules
+   （git push は `gh` 認証、gh は /opt/homebrew/bin/gh）。Actions 手動実行で成功・ボットがコミット済み。
+   bot が毎日 Rules/ をコミットするので、作業前に `git pull --rebase` すること
    - `tools/update_rules.py`: フィルター取得 → 変換 → `Rules/manifest.json`（version=UNIX時刻、sha256、件数）。中身が同じなら version 据え置き
    - `.github/workflows/update-rules.yml`: 毎日 03:00 JST に実行、manifest が変わったときだけコミット
    - アプリ: 起動・復帰時に6時間おきに確認 → sha256/ソート順を検証して App Group の `Rules/` に保存 →
