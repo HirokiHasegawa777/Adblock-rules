@@ -41,7 +41,6 @@ targets:
       - ContentBlocker
       - Shared
       - Rules/ads.json
-      - Rules/sns.json
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock.ContentBlocker

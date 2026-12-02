@@ -20,10 +20,6 @@ enum Shared {
         get { defaults.object(forKey: "ads") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "ads") }
     }
-    static var snsHidden: Bool {
-        get { defaults.object(forKey: "sns") as? Bool ?? false }
-        set { defaults.set(newValue, forKey: "sns") }
-    }
     static var whitelist: [String] {
         get { defaults.stringArray(forKey: "whitelist") ?? [] }
         set { defaults.set(newValue, forKey: "whitelist") }
@@ -63,7 +59,6 @@ enum Shared {
             parts.append(body)
         }
         if adsEnabled { load("ads") }
-        if snsHidden { load("sns") }
         // ホワイトリストは必ず最後（ignore-previous-rules）
         let domains = whitelist.map { "*" + $0.lowercased() }
         if !domains.isEmpty && !parts.isEmpty {

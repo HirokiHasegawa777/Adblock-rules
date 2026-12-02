@@ -14,7 +14,7 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 
 ### 元の構成
 - `App/` … SwiftUI 本体アプリ（Safari設定、DNSブロックON/OFF、ホワイトリスト、DNS許可リスト、ブロック数）
-- `ContentBlocker/` … Safari コンテンツブロッカー拡張。App Group の設定を見て `Rules/ads.json` / `Rules/sns.json` を合成
+- `ContentBlocker/` … Safari コンテンツブロッカー拡張。App Group の設定を見て `Rules/ads.json` とホワイトリストを合成（SNSボタン非表示は 2026-12-02 に廃止）
 - `DNSTunnel/` … NEPacketTunnelProvider によるローカルVPN。DNS(198.18.0.1宛て)だけをトンネルに通し、
   ブロック対象には NXDOMAIN、それ以外は 1.1.1.1 へ UDP 転送。リストはソート済みファイルを二分探索（メモリ50MB制限対策）
 - `Shared/Shared.swift` … App Group の UserDefaults とルール合成

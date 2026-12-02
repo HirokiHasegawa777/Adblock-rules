@@ -3,7 +3,6 @@ import SafariServices
 
 struct ContentView: View {
     @State private var ads = Shared.adsEnabled
-    @State private var sns = Shared.snsHidden
     @State private var whitelist = Shared.whitelist
     @State private var extensionOn: Bool? = nil
     @State private var safariError: String?
@@ -40,7 +39,6 @@ struct ContentView: View {
                     }
                     if Shared.hasSharedSettings {
                         Toggle("広告をブロック", isOn: $ads).onChange(of: ads) { Shared.adsEnabled = $0; reloadSafari() }
-                        Toggle("SNSボタンを非表示", isOn: $sns).onChange(of: sns) { Shared.snsHidden = $0; reloadSafari() }
                     } else {
                         Button("ルールを再読み込み") { reloadSafari() }
                     }

@@ -17,7 +17,7 @@ SOURCES = {
     "adguard_mobile.txt": "https://filters.adtidy.org/extension/safari/filters/11.txt",
     "adguard_dns.txt": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
 }
-# アプリが取得するファイル（sns.json は手書きで小さいので同梱のみ）
+# アプリが取得するファイル
 PUBLISHED = ["ads.json", "dns_blocklist.txt"]
 # 取得失敗や壊れたリストで中身が激減したら公開しない
 MIN_ADS_RULES = 50000
