@@ -20,7 +20,8 @@ targets:
     platform: iOS
     sources:
       - path: App
-        excludes: [DNSManager.swift]
+        excludes: [DNSManager.swift, DNSSettingsManager.swift]
+      - Rules/LICENSE-GPLv3.txt
       - Shared
     settings:
       base:

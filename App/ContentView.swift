@@ -104,6 +104,8 @@ struct ContentView: View {
                 }
                 #endif
                 #endif
+
+                AboutSection()
             }
             .navigationTitle("AdBlock")
             .onAppear { refresh(); reloadSafari() }

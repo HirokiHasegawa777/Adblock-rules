@@ -23,6 +23,7 @@ targets:
       - App
       - Shared
       - Rules/manifest.json   # 同梱ルールの版（取得版と比べる）
+      - Rules/LICENSE-GPLv3.txt
     entitlements:
       path: Config/App-dns.entitlements
       properties:
