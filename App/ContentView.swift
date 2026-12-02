@@ -156,6 +156,10 @@ struct ContentView: View {
         }
     }
 
+    #if targetEnvironment(simulator)
+    private static let screenshotMode = ProcessInfo.processInfo.arguments.contains("-screenshot")
+    #endif
+
     private func refresh() {
         #if DNS
         Task { await dns.load() }
@@ -163,6 +167,10 @@ struct ContentView: View {
         SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: Shared.extensionID) { s, _ in
             DispatchQueue.main.async {
                 extensionOn = s?.isEnabled ?? false
+                #if targetEnvironment(simulator)
+                // App Store 用スクリーンショット撮影時（シミュレーターで拡張を有効にできないため）
+                if Self.screenshotMode { extensionOn = true; safariError = nil }
+                #endif
                 #if FULL
                 #if VPN
                 blockedCount = Shared.blockedCount

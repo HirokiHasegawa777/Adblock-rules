@@ -3,6 +3,7 @@
 # 使い方: xcodegen --spec project-free.yml（通常は project.yml の全機能版を使う）
 name: AdBlock
 options:
+  developmentLanguage: ja
   bundleIdPrefix: com.hirokihasegawa
   deploymentTarget:
     iOS: "16.0"

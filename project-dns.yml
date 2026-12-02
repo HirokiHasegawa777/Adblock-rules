@@ -3,6 +3,7 @@
 # 使い方: xcodegen --spec project-dns.yml
 name: AdBlock
 options:
+  developmentLanguage: ja
   bundleIdPrefix: com.hirokihasegawa
   deploymentTarget:
     iOS: "16.0"

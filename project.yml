@@ -3,6 +3,7 @@
 # 無料Apple ID 向けの Safari 単体版は project-free.yml
 name: AdBlock
 options:
+  developmentLanguage: ja
   bundleIdPrefix: com.hirokihasegawa
   deploymentTarget:
     iOS: "16.0"
