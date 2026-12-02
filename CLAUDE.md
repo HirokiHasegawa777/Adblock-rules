@@ -6,7 +6,9 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 
 ## 現状（2026-12-01 Mac で実機ビルド・インストール済み）
 - Apple Developer Program **加入済み**（Team ID: NJSAZ6PY6D）。Network Extension / App Groups 利用可
-- `project.yml` = 全機能版（App Group + AdGuard DNS 登録、Swift フラグ `FULL`）。`project-vpn.yml` = ローカルVPN版（`FULL VPN`）
+- `project.yml` = **App Store 版**（Safari + App Group + ルール自動更新、フラグ `FULL`、DNSなし）
+- `project-dns.yml` = 個人利用版（+AdGuard DNS 登録、`FULL DNS`）。**iPhone 14 には現在これが入っている**
+- `project-vpn.yml` = ローカルVPN版（`FULL VPN DNS`）
 - `project-free.yml` = 予備の無料ID用 Safari 単体版（App Group 無し、SNS切替・ホワイトリスト・DNS UI を非表示）
 - Bundle ID: `com.hirokihasegawa.adblock`（拡張は `.ContentBlocker` / `.DNSTunnel`）
 
@@ -39,7 +41,9 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 5. ~~DNS方式の最終判断~~ **B に決定（2026-12-02）**: `project.yml` は NEDNSSettingsManager で AdGuard DNS（DoH）を登録
    （`App/DNSSettingsManager.swift`、entitlement `dns-settings`、DNSTunnel ターゲット無し）。DNS許可リストは
    onDemandRules の neverConnect で実現。ローカルVPN版は `project-vpn.yml`（フラグ `FULL VPN`）で残してある。
-   公開前に: AdGuard DNS の利用条件確認、プライバシーポリシーに「DNS問い合わせは AdGuard へ」と明記
+   → 2026-12-02 追記: AdGuard DNS の EULA（§1.2 書面同意のない利用禁止、§4 アクセスの販売禁止）上、アプリ組み込みは
+   問い合わせが必要。ユーザー判断で「問い合わせが要るなら実装しない」→ **App Store 版は DNS なし（Safari のみ）**。
+   DNS 版は project-dns.yml / project-vpn.yml で個人利用のみ
 
 ## 注意
 - AdGuard フィルターは GPLv3。公開前にライセンス表記を確認

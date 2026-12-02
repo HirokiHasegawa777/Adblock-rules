@@ -7,12 +7,14 @@ struct ContentView: View {
     @State private var whitelist = Shared.whitelist
     @State private var extensionOn: Bool? = nil
     @State private var safariError: String?
-    #if FULL
+    #if DNS
     @State private var dnsAllow = Shared.dnsAllowlist
     #if VPN
     @State private var blockedCount = Shared.blockedCount
     #endif
     @StateObject private var dns = DNSManager()
+    #endif
+    #if FULL
     @State private var rulesVersion = RuleUpdater.currentVersion
     @State private var rulesChecked = RuleUpdater.lastChecked
     @State private var updating = false
@@ -44,8 +46,7 @@ struct ContentView: View {
                     }
                 }
 
-                #if FULL
-
+                #if DNS
                 Section {
                     Toggle("DNSブロック", isOn: Binding(
                         get: { dns.isOn },
@@ -73,6 +74,9 @@ struct ContentView: View {
                     #endif
                 }
 
+                #endif
+
+                #if FULL
                 Section {
                     LabeledContent("ルールの版", value: Self.format(rulesVersion))
                     LabeledContent("最終確認", value: rulesChecked.map(Self.dateText) ?? "—")
@@ -94,9 +98,11 @@ struct ContentView: View {
                 DomainListSection(title: "Safariホワイトリスト", items: $whitelist) {
                     Shared.whitelist = $0; reloadSafari()
                 }
+                #if DNS
                 DomainListSection(title: "DNS許可リスト", items: $dnsAllow) {
                     Shared.dnsAllowlist = $0; dns.reloadAllowlist()
                 }
+                #endif
                 #endif
             }
             .navigationTitle("AdBlock")
@@ -120,7 +126,9 @@ struct ContentView: View {
         do {
             if try await RuleUpdater.update(force: force) {
                 reloadSafari()
+                #if DNS
                 dns.reloadList()
+                #endif
                 updateMessage = "最新のルールに更新しました"
             } else if force {
                 updateMessage = "すでに最新です"
@@ -149,7 +157,7 @@ struct ContentView: View {
     }
 
     private func refresh() {
-        #if FULL
+        #if DNS
         Task { await dns.load() }
         #endif
         SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: Shared.extensionID) { s, _ in

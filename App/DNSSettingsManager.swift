@@ -1,4 +1,4 @@
-#if FULL && !VPN
+#if DNS && !VPN
 import Foundation
 import NetworkExtension
 

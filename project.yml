@@ -1,5 +1,6 @@
-# 標準構成（有料 Developer Program）: Safari コンテンツブロッカー + AdGuard DNS（DoH）を iOS の DNS 設定に登録
-# ローカルVPN版は project-vpn.yml、無料Apple ID 向けの Safari 単体版は project-free.yml
+# 標準構成（App Store 版）: Safari コンテンツブロッカー + 設定共有（App Group）+ ルール自動更新
+# DNSブロック付き（個人利用）: project-dns.yml（AdGuard DNS 登録）/ project-vpn.yml（ローカルVPN）
+# 無料Apple ID 向けの Safari 単体版は project-free.yml
 name: AdBlock
 options:
   bundleIdPrefix: com.hirokihasegawa
@@ -26,7 +27,6 @@ targets:
       path: Config/App.entitlements
       properties:
         com.apple.security.application-groups: [group.com.hirokihasegawa.adblock]
-        com.apple.developer.networking.networkextension: [dns-settings]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hirokihasegawa.adblock

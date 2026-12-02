@@ -6,7 +6,8 @@
   広告ドメインには NXDOMAIN を返します。それ以外は上流DNS（1.1.1.1）へ転送します。通常の通信はトンネルを通りません。
 
 ## ビルド（Mac）
-- 通常（有料 Developer Program）: `xcodegen` → DNSブロック付きの全機能版
+- 通常（App Store 版）: `xcodegen` → Safari 広告ブロック + 設定共有 + ルール自動更新
+- DNSブロック付き（個人利用）: `xcodegen --spec project-dns.yml`（AdGuard DNS）/ `project-vpn.yml`（ローカルVPN）
 - 無料Apple ID: `xcodegen --spec project-free.yml` → Safari 単体版（DNSブロック・設定共有なし）
 
 1. `brew install xcodegen`
