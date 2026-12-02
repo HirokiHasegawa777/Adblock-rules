@@ -49,7 +49,10 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 - プライバシーポリシー: `docs/privacy.html` → https://hirokihasegawa777.github.io/Adblock-rules/privacy.html （GitHub Pages、main /docs）
   App Store のプライバシーラベルは「データの収集なし」。問い合わせ先は GitHub Issues（メールは載せない）
 - ライセンス: アプリの「このアプリについて → ライセンス」で AdGuard フィルター由来（GPLv3）を表記、全文 `Rules/LICENSE-GPLv3.txt` を同梱
-- 残り: 名前・アイコン・説明文・スクショ、SNSボタン非表示の扱い
+- 名前: App Store 名「もぐもぐ広告ブロック」（2026-12-02 時点で日本の App Store に同名なし）、ホーム画面名「もぐもぐ」
+- アイコン: ハムスターが「AD」をかじる。原本 `design/icon.svg` → `design/icon-1024.png`（不透明）→ `App/Assets.xcassets/AppIcon`
+  PNG の再生成は WKWebView で SVG を描画する Swift スクリプトで行った（Mac に rsvg 等は無い）
+- 残り: 説明文・スクショ、App Store Connect 登録
 
 ## 注意
 - AdGuard フィルターは GPLv3。公開前にライセンス表記を確認

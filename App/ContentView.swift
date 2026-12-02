@@ -55,7 +55,7 @@ struct ContentView: View {
                     LabeledContent("ブロック数", value: "\(blockedCount)")
                     #else
                     if dns.needsSelection {
-                        Text("設定 → 一般 → VPNとデバイス管理 → DNS で「AdBlock」を選択してください。")
+                        Text("設定 → 一般 → VPNとデバイス管理 → DNS で「もぐもぐ」を選択してください。")
                             .font(.footnote)
                     }
                     #endif
@@ -105,7 +105,7 @@ struct ContentView: View {
 
                 AboutSection()
             }
-            .navigationTitle("AdBlock")
+            .navigationTitle("もぐもぐ広告ブロック")
             .onAppear { refresh(); reloadSafari() }
             .onChange(of: phase) { if $0 == .active { refresh() } }
             #if FULL

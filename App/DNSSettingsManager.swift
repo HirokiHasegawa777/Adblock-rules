@@ -74,7 +74,7 @@ final class DNSManager: ObservableObject {
         let dns = NEDNSOverHTTPSSettings(servers: Self.servers)
         dns.serverURL = URL(string: Self.dohURL)
         manager.dnsSettings = dns
-        manager.localizedDescription = "AdBlock（AdGuard DNS）"
+        manager.localizedDescription = "もぐもぐ（AdGuard DNS）"
         // 許可リストのドメインは AdGuard DNS を通さず、回線の通常DNSで解決する
         var rules: [NEOnDemandRule] = []
         let allow = Shared.dnsAllowlist
