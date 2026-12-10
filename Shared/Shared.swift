@@ -25,6 +25,24 @@ enum Shared {
         set { defaults.set(newValue, forKey: "whitelist") }
     }
 
+    /// 入力（URL やドメイン）からドメイン名だけを取り出す。
+    /// 例: "https://www.game8.jp/pokemon?x=1" → "game8.jp"。ドメインとして使えなければ nil
+    static func normalizeDomain(_ input: String) -> String? {
+        var s = input.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let r = s.range(of: "://") { s = String(s[r.upperBound...]) }
+        if let i = s.firstIndex(where: { "/?#".contains($0) }) { s = String(s[..<i]) }
+        if let at = s.lastIndex(of: "@") { s = String(s[s.index(after: at)...]) }
+        if let colon = s.firstIndex(of: ":") { s = String(s[..<colon]) }
+        while s.hasPrefix("*") || s.hasPrefix(".") { s.removeFirst() }
+        while s.hasSuffix(".") { s.removeLast() }
+        if s.hasPrefix("www.") { s.removeFirst(4) }
+        let allowed = Set("abcdefghijklmnopqrstuvwxyz0123456789.-")
+        guard s.contains("."), s.allSatisfy({ allowed.contains($0) }),
+              !s.split(separator: ".", omittingEmptySubsequences: false).contains(where: \.isEmpty)
+        else { return nil }
+        return s
+    }
+
     /// DNSブロックで許可するドメイン（サブドメインも含む）
     static var dnsAllowlist: [String] {
         get { defaults.stringArray(forKey: "dnsAllowlist") ?? [] }
@@ -60,7 +78,8 @@ enum Shared {
         }
         if adsEnabled { load("ads") }
         // ホワイトリストは必ず最後（ignore-previous-rules）
-        let domains = whitelist.map { "*" + $0.lowercased() }
+        // 以前の版で URL のまま保存されたものも、ここでドメインに直す
+        let domains = Array(Set(whitelist.compactMap(normalizeDomain))).sorted().map { "*" + $0 }
         if !domains.isEmpty && !parts.isEmpty {
             let rule: [String: Any] = [
                 "trigger": ["url-filter": ".*", "if-domain": domains],

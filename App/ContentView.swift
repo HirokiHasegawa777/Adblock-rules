@@ -187,22 +187,50 @@ struct DomainListSection: View {
     @Binding var items: [String]
     let onChange: ([String]) -> Void
     @State private var newDomain = ""
+    @State private var inputError: String?
 
     var body: some View {
-        Section(title) {
+        Section {
             ForEach(items, id: \.self) { Text($0) }
                 .onDelete { items.remove(atOffsets: $0); onChange(items) }
             HStack {
-                TextField("example.com", text: $newDomain)
+                TextField("example.com またはページのURL", text: $newDomain)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
-                Button("追加") {
-                    let d = newDomain.trimmingCharacters(in: .whitespaces).lowercased()
-                    guard !d.isEmpty, !items.contains(d) else { return }
-                    items.append(d); newDomain = ""; onChange(items)
-                }
+                    .onSubmit(add)
+                Button("追加", action: add)
             }
+            if let inputError {
+                Text(inputError).font(.footnote).foregroundStyle(.red)
+            }
+        } header: {
+            Text(title)
+        } footer: {
+            Text("サイトのURLを貼り付けても、ドメイン（例: example.com）だけが登録されます。サブドメインも含みます。")
         }
+        .onAppear(perform: migrate)
+    }
+
+    private func add() {
+        guard !newDomain.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        guard let d = Shared.normalizeDomain(newDomain) else {
+            inputError = "ドメインを読み取れませんでした（例: example.com）"
+            return
+        }
+        inputError = nil
+        newDomain = ""
+        guard !items.contains(d) else { return }
+        items.append(d); onChange(items)
+    }
+
+    /// 以前の版で URL のまま保存された項目をドメインに直す
+    private func migrate() {
+        var fixed: [String] = []
+        for item in items {
+            let d = Shared.normalizeDomain(item) ?? item
+            if !fixed.contains(d) { fixed.append(d) }
+        }
+        if fixed != items { items = fixed; onChange(items) }
     }
 }
