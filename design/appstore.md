@@ -81,3 +81,24 @@ iPhoneの設定でオンにするだけ。あとはSafariを開けば、広告�
 - 著作権: © 2026 Hiroki Hasegawa
 - App のプライバシー: 「データの収集なし」
 - 暗号化に関する質問: 「標準的な暗号化のみ（HTTPS）」→ 輸出書類は不要
+
+## App Review 用メモ（「App Reviewに関する情報」のメモ欄・審査への返信に使う）
+```
+Thank you for your review. Here is the information you requested.
+
+1. Screen recording
+The attached recording was captured on a physical iPhone 14 running the latest iOS. It starts with launching the app and shows the typical flow:
+- Launch the app. Before setup, it shows that the Safari extension is not enabled.
+- Settings > Apps > Safari > Extensions: enable "もぐもぐ".
+- Back in the app, the status changes to "Safariで有効です" (Enabled in Safari).
+- Open a website in Safari: ads are hidden.
+- Add the site to the whitelist in the app: ads are shown again on reload. Remove it: ads are hidden again.
+- Tap "今すぐ更新" (Update now) to check for the latest block rules.
+- About section: privacy policy and license (the block rules are based on AdGuard filters, GPLv3).
+
+2. Accounts, user-generated content and paid content
+The app has no account registration or login, no user-generated content, and no paid content, subscriptions or in-app purchases.
+
+3. How the app works
+The app is a Safari Content Blocker. It only supplies blocking rules to Safari and cannot see which pages the user visits. The app does not collect any data. The only network access is downloading public rule files from GitHub (raw.githubusercontent.com).
+```
