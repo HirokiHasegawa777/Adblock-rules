@@ -82,23 +82,49 @@ iPhoneの設定でオンにするだけ。あとはSafariを開けば、広告�
 - App のプライバシー: 「データの収集なし」
 - 暗号化に関する質問: 「標準的な暗号化のみ（HTTPS）」→ 輸出書類は不要
 
-## App Review 用メモ（「App Reviewに関する情報」のメモ欄・審査への返信に使う）
+## App Review 用メモ（審査への返信と「App Reviewに関する情報」のメモ欄に同じ文を貼る）
 ```
-Thank you for your review. Here is the information you requested.
+Thank you for reviewing our app. Please find the requested information below.
 
 1. Screen recording
-The attached recording was captured on a physical iPhone 14 running the latest iOS. It starts with launching the app and shows the typical flow:
-- Launch the app. Before setup, it shows that the Safari extension is not enabled.
-- Settings > Apps > Safari > Extensions: enable "もぐもぐ".
-- Back in the app, the status changes to "Safariで有効です" (Enabled in Safari).
-- Open a website in Safari: ads are hidden.
-- Add the site to the whitelist in the app: ads are shown again on reload. Remove it: ads are hidden again.
-- Tap "今すぐ更新" (Update now) to check for the latest block rules.
-- About section: privacy policy and license (the block rules are based on AdGuard filters, GPLv3).
+The attached recording was captured on a physical iPhone 14 running the latest version of iOS. It begins with launching the app and shows the typical user flow: the app shows that the Safari extension is not enabled yet; the user enables "もぐもぐ" in Settings > Apps > Safari > Extensions; the app then shows "Safariで有効です" (Enabled in Safari); ads are hidden on a website in Safari; adding the site to the whitelist shows ads again, and removing it hides them again; "今すぐ更新" (Update now) checks for the latest block rules; the About section shows the privacy policy and license.
+The app has no account registration, login or account deletion, no user-generated content, and no paid content or features.
 
-2. Accounts, user-generated content and paid content
-The app has no account registration or login, no user-generated content, and no paid content, subscriptions or in-app purchases.
+2. Purpose and target audience
+Mogumogu Ad Block (もぐもぐ広告ブロック) is a Safari content blocker for iPhone. It hides banner ads, in-article ads and sticky ads on web pages in Safari, so pages are easier to read, load faster and are less likely to cause accidental taps on ads. It is intended for general iPhone users in Japan, especially people who are not comfortable with technical settings. It is enabled with a single switch, includes rules for Japanese websites, and updates its rules automatically. It collects no data and contains no ads, analytics or tracking.
 
-3. How the app works
-The app is a Safari Content Blocker. It only supplies blocking rules to Safari and cannot see which pages the user visits. The app does not collect any data. The only network access is downloading public rule files from GitHub (raw.githubusercontent.com).
+3. Setup and main features
+No login, credentials or sample files are required.
+(1) Open the app.
+(2) Open Settings > Apps > Safari > Extensions and turn on "もぐもぐ".
+(3) Open any website with ads in Safari. Ads are hidden.
+Other features in the app:
+- "広告をブロック" (Block ads) switch: turns blocking on or off.
+- "Safariホワイトリスト" (Whitelist): enter a domain (e.g. example.com) and tap "追加" (Add) to show ads on that site. Swipe left to remove it.
+- "ブロックルール" (Block rules): shows the rule version and last check time. "今すぐ更新" (Update now) downloads the latest rules. The app also checks automatically every 6 hours when opened.
+- "このアプリについて" (About): version, privacy policy and license.
+
+4. External services
+- GitHub (raw.githubusercontent.com): hosts the public block rule files the app downloads. No user data or credentials are sent.
+- GitHub Actions: builds the rule files once a day from public AdGuard filter lists (filters.adtidy.org). This runs on GitHub, not in the app.
+- Apple Safari Content Blocker API (on device).
+The app uses no authentication services, payment processors, data providers, analytics or AI services.
+
+5. Regional differences
+The app functions the same in all regions. The user interface is in Japanese, and the block rules include rules for Japanese websites in addition to general rules.
+
+6. Regulated industry / third-party material
+The app does not operate in a regulated industry. The block rules are converted from AdGuard filter lists, which are published under the GNU GPL v3. We comply with the license: the app shows the license notice and full license text in About > License, and the converted rules and their source are publicly available at https://github.com/HirokiHasegawa777/Adblock-rules. The app does not use the AdGuard name or brand as its own.
+
+7. In-App Purchase
+The app has no In-App Purchases. It is completely free.
 ```
+
+### 日本語訳（確認用・送らない）
+1. 画面収録: 最新iOSの実機（iPhone 14）で収録。起動 → 未有効の表示 → 設定で拡張をオン → 「Safariで有効です」 → Safariで広告が消える → ホワイトリスト追加で再表示・削除で再び消える → 今すぐ更新 → このアプリについて。アカウント・投稿・有料機能はなし
+2. 目的と対象: Safari のバナー・記事内・追従広告を消して読みやすく、速く、誤タップを防ぐ。日本の一般ユーザー、特に設定が苦手な人向け。スイッチひとつ・日本のサイト向けルール・自動更新・データ収集なし
+3. 使い方: ログイン不要。アプリを開く → 設定で拡張をオン → Safariで確認。ほかにブロックのオンオフ、ホワイトリスト、ルール更新、このアプリについて
+4. 外部サービス: GitHub（ルールファイルの配布、利用者の情報は送らない）、GitHub Actions（AdGuard の公開フィルターから毎日ルールを生成、アプリ外）、Safari のコンテンツブロッカー機能。認証・決済・データ提供・解析・AI はなし
+5. 地域差: どの地域でも同じ。画面は日本語、ルールは日本のサイト向け＋一般
+6. 規制・第三者の素材: 規制業種ではない。ルールは AdGuard フィルター（GPLv3）由来で、アプリ内にライセンス表記と全文、ルールとソースを GitHub で公開。AdGuard の名前やブランドは自分のものとして使っていない
+7. 課金: なし、完全無料
