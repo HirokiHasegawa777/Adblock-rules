@@ -24,13 +24,13 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Safari広告ブロック") {
+                Section("広告ブロック") {
                     switch extensionOn {
                     case .some(true):
-                        Label("Safariで有効です", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                        Label("有効です", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                     case .some(false):
-                        Label("Safariで未有効", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                        Text("設定 → アプリ → Safari → 拡張機能 から本アプリを許可してください。").font(.footnote)
+                        Label("まだ有効になっていません", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                        Text("「設定」→「アプリ」→「Safari」→「拡張機能」で「もぐもぐ」をオンにしてください。").font(.footnote)
                     case nil:
                         ProgressView()
                     }
@@ -93,7 +93,7 @@ struct ContentView: View {
                     Text("アプリを開いたときに自動で確認します（6時間ごと）。")
                 }
 
-                DomainListSection(title: "Safariホワイトリスト", items: $whitelist) {
+                DomainListSection(title: "ホワイトリスト", items: $whitelist) {
                     Shared.whitelist = $0; reloadSafari()
                 }
                 #if DNS

@@ -30,7 +30,7 @@ struct LicenseView: View {
             Section {
                 Text("""
                 広告ブロックの規則は、AdGuard が公開しているフィルター（AdGuard Base filter、AdGuard Japanese filter）を \
-                Safari 用に変換したものです。これらのフィルターは GNU General Public License v3（GPLv3）で提供されており、\
+                コンテンツブロッカー用に変換したものです。これらのフィルターは GNU General Public License v3（GPLv3）で提供されており、\
                 変換後の規則も GPLv3 に従います。
                 """)
                 .font(.callout)

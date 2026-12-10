@@ -8,21 +8,21 @@ App Store Connect の各欄にそのまま貼り付ける。文字数は App Sto
 ```
 
 ## サブタイトル（30文字まで）
-Safari など Apple の商標は入れない（ガイドライン 5.2.5 で却下された）。
+Safari など Apple の商標は入れない（ガイドライン 5.2.5 で却下された）。説明文・スクショ・アプリ画面でも、設定手順の案内以外では使わない。
 ```
 ネットの広告をすっきり非表示
 ```
 
 ## プロモーションテキスト（170文字まで・審査なしでいつでも変更可）
 ```
-ハムスターの「もぐもぐ」が、Safariのじゃまな広告をもぐもぐ食べちゃう！ 設定はスイッチひとつ。ブロックルールは毎日自動で更新されるので、ずっと快適に使えます。
+ハムスターの「もぐもぐ」が、ネットのじゃまな広告をもぐもぐ食べちゃう！ 設定はスイッチひとつ。ブロックルールは毎日自動で更新されるので、ずっと快適に使えます。
 ```
 
 ## 説明（4000文字まで）
 ```
-Safariで記事を読んでいるとき、画面いっぱいの広告にうんざりしていませんか？
+スマホでネットの記事を読んでいるとき、画面いっぱいの広告にうんざりしていませんか？
 
-「もぐもぐ広告ブロック」は、Safariに表示される広告をかわいいハムスターが「もぐもぐ」食べて、すっきり読みやすい画面にする広告ブロックアプリです。
+「もぐもぐ広告ブロック」は、Webページに表示される広告をかわいいハムスターが「もぐもぐ」食べて、すっきり読みやすい画面にする広告ブロックアプリです。
 
 ■ こんな方におすすめ
 ・ネットの記事やレシピを読むとき、広告がじゃま
@@ -32,7 +32,7 @@ Safariで記事を読んでいるとき、画面いっぱいの広告にうん�
 
 ■ もぐもぐ広告ブロックの特長
 【スイッチひとつでかんたん】
-iPhoneの設定でオンにするだけ。あとはSafariを開けば、広告が自動で非表示になります。
+iPhoneの設定でオンにするだけ。あとはいつものようにWebページを開けば、広告が自動で非表示になります。
 
 【約13万件のブロックルール】
 世界中で使われている広告をまとめてブロック。バナー広告、記事の途中に入る広告、画面下に張りつく広告などを消して、ページがすっきり見やすくなります。
@@ -47,16 +47,15 @@ iPhoneの設定でオンにするだけ。あとはSafariを開けば、広告�
 応援したいサイトや、広告ブロックでうまく表示されないサイトは、ホワイトリストに入れるだけで広告を表示できます。
 
 【見たページは集めません】
-広告の判定はすべてSafariの中で行われ、どのページを見たかがアプリに届くことはありません。アクセス解析やトラッキングもなく、アプリ内に広告もありません。
+広告の判定はすべてiPhoneのブラウザの中で行われ、どのページを見たかがアプリに届くことはありません。アクセス解析やトラッキングもなく、アプリ内に広告もありません。
 
 ■ はじめかた
 1. アプリをインストール
-2. 「設定」→「アプリ」→「Safari」→「拡張機能」を開く
-3. 「もぐもぐ」をオンにする
+2. iPhoneの「設定」で、拡張機能の「もぐもぐ」をオンにする（くわしい手順はアプリ内で案内します）
 これだけで完了です。
 
 ■ ご注意
-・広告をブロックできるのはSafariと、Safariの画面を使って表示するアプリ内のページです。YouTubeやSNSなど、アプリが自分で表示する広告は消せません。
+・広告をブロックできるのはiPhone標準のブラウザと、その画面を使って表示するアプリ内のページです。YouTubeやSNSなど、アプリが自分で表示する広告は消せません。
 ・サイトによっては、広告をブロックすると表示が崩れることがあります。その場合はホワイトリストに追加してください。
 
 ■ ライセンス
@@ -88,7 +87,7 @@ iPhoneの設定でオンにするだけ。あとはSafariを開けば、広告�
 Thank you for reviewing our app. Please find the requested information below.
 
 1. Screen recording
-The attached recording was captured on a physical iPhone 14 running the latest version of iOS. It begins with launching the app and shows the typical user flow: the app shows that the Safari extension is not enabled yet; the user enables "もぐもぐ" in Settings > Apps > Safari > Extensions; the app then shows "Safariで有効です" (Enabled in Safari); ads are hidden on a website in Safari; adding the site to the whitelist shows ads again, and removing it hides them again; "今すぐ更新" (Update now) checks for the latest block rules; the About section shows the privacy policy and license.
+The attached recording was captured on a physical iPhone 14 running the latest version of iOS. It begins with launching the app and shows the typical user flow: the app shows that the Safari extension is not enabled yet; the user enables "もぐもぐ" in Settings > Apps > Safari > Extensions; the app then shows "有効です" (Enabled); ads are hidden on a website in Safari; adding the site to the whitelist shows ads again, and removing it hides them again; "今すぐ更新" (Update now) checks for the latest block rules; the About section shows the privacy policy and license.
 The app has no account registration, login or account deletion, no user-generated content, and no paid content or features.
 
 2. Purpose and target audience
@@ -101,7 +100,7 @@ No login, credentials or sample files are required.
 (3) Open any website with ads in Safari. Ads are hidden.
 Other features in the app:
 - "広告をブロック" (Block ads) switch: turns blocking on or off.
-- "Safariホワイトリスト" (Whitelist): enter a domain (e.g. example.com) and tap "追加" (Add) to show ads on that site. Swipe left to remove it.
+- "ホワイトリスト" (Whitelist): enter a domain (e.g. example.com) and tap "追加" (Add) to show ads on that site. Swipe left to remove it.
 - "ブロックルール" (Block rules): shows the rule version and last check time. "今すぐ更新" (Update now) downloads the latest rules. The app also checks automatically every 6 hours when opened.
 - "このアプリについて" (About): version, privacy policy and license.
 
@@ -122,7 +121,7 @@ The app has no In-App Purchases. It is completely free.
 ```
 
 ### 日本語訳（確認用・送らない）
-1. 画面収録: 最新iOSの実機（iPhone 14）で収録。起動 → 未有効の表示 → 設定で拡張をオン → 「Safariで有効です」 → Safariで広告が消える → ホワイトリスト追加で再表示・削除で再び消える → 今すぐ更新 → このアプリについて。アカウント・投稿・有料機能はなし
+1. 画面収録: 最新iOSの実機（iPhone 14）で収録。起動 → 未有効の表示 → 設定で拡張をオン → 「有効です」 → Safariで広告が消える → ホワイトリスト追加で再表示・削除で再び消える → 今すぐ更新 → このアプリについて。アカウント・投稿・有料機能はなし
 2. 目的と対象: Safari のバナー・記事内・追従広告を消して読みやすく、速く、誤タップを防ぐ。日本の一般ユーザー、特に設定が苦手な人向け。スイッチひとつ・日本のサイト向けルール・自動更新・データ収集なし
 3. 使い方: ログイン不要。アプリを開く → 設定で拡張をオン → Safariで確認。ほかにブロックのオンオフ、ホワイトリスト、ルール更新、このアプリについて
 4. 外部サービス: GitHub（ルールファイルの配布、利用者の情報は送らない）、GitHub Actions（AdGuard の公開フィルターから毎日ルールを生成、アプリ外）、Safari のコンテンツブロッカー機能。認証・決済・データ提供・解析・AI はなし
