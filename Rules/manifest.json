@@ -1,17 +1,17 @@
 {
-  "version": 1797232630,
+  "version": 1797341689,
   "files": {
     "ads.json": {
-      "sha256": "361f3f176ee6a0f5b3a1940acade34949a122cfbd4a0c087559655eaf6204dd3",
-      "size": 18563632
+      "sha256": "75513e307cdc7db31d585f0a5b8f83a107f90837fc194a8cf8aedc70eaaf7a09",
+      "size": 18630260
     },
     "dns_blocklist.txt": {
-      "sha256": "d708211dcc91eb7bf15b25259406ec3e1d4001d774b865e4534a137b47cdc905",
-      "size": 4244812
+      "sha256": "c785efe436a4273ce24ff16ad33596e207acaa06a519e723633478b9e5fc621c",
+      "size": 4343896
     }
   },
   "counts": {
-    "ads": 136979,
-    "dns": 200784
+    "ads": 137550,
+    "dns": 205258
   }
 }
