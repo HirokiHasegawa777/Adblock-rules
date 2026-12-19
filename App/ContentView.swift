@@ -31,17 +31,15 @@ struct ContentView: View {
                     case .some(false):
                         Label("まだ有効になっていません", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                         if !Self.canOpenExtensionSettings {
-                            Text("「設定」→「アプリ」→「Safari」→「拡張機能」で「もぐもぐ」をオンにしてください。").font(.footnote)
+                            Text("下のボタンで設定アプリが開いたら、「アプリ」に戻って「Safari」→「拡張機能」で「もぐもぐ」をオンにしてください。").font(.footnote)
                         }
                     case nil:
                         ProgressView()
                     }
-                    if Self.canOpenExtensionSettings {
-                        Button {
-                            openExtensionSettings()
-                        } label: {
-                            Label("拡張機能の設定を開く", systemImage: "gear")
-                        }
+                    Button {
+                        openExtensionSettings()
+                    } label: {
+                        Label(Self.canOpenExtensionSettings ? "拡張機能の設定を開く" : "設定アプリを開く", systemImage: "gear")
                     }
                     if let safariError {
                         Text(safariError).font(.footnote).foregroundStyle(.red)
@@ -136,6 +134,9 @@ struct ContentView: View {
                     safariError = "設定を開けませんでした: \(error.localizedDescription)"
                 }
             }
+        } else if let url = URL(string: UIApplication.openSettingsURLString) {
+            // 古い iOS は拡張機能の画面へ直接行けないので、設定アプリ（このアプリのページ）を開く
+            UIApplication.shared.open(url)
         }
     }
 
