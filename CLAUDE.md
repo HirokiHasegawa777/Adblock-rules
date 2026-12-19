@@ -55,7 +55,7 @@ App Store 公開予定。PC版・Chrome拡張は作らない。
 - 掲載文: `design/appstore.md`、スクショ: `design/screenshots/`、サポート: docs/support.html
 - 提出: `xcodegen --spec project.yml` → `xcodebuild -scheme AdBlock -configuration Release -destination 'generic/platform=iOS' -archivePath build/AdBlock.xcarchive -allowProvisioningUpdates archive`
   → `xcodebuild -exportArchive -archivePath build/AdBlock.xcarchive -exportOptionsPlist Config/ExportOptions.plist -allowProvisioningUpdates`（アップロードまで行う）
-  提出前に CURRENT_PROJECT_VERSION を上げる。PrivacyInfo.xcprivacy（UserDefaults: CA92.1/1C8F.1）同梱
+  提出前に CURRENT_PROJECT_VERSION を上げる。1.0 は承認済み（2026-12-19 時点）なので、以後の提出は MARKETING_VERSION も上げる（1.1 = ビルド 6 をアップロード済み）。PrivacyInfo.xcprivacy（UserDefaults: CA92.1/1C8F.1）同梱
 
 ## 注意
 - AdGuard フィルターは GPLv3。公開前にライセンス表記を確認
