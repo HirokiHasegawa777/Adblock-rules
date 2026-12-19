@@ -26,8 +26,10 @@ struct ContentView: View {
             Form {
                 Section("広告ブロック") {
                     switch extensionOn {
+                    case .some(true) where ads || !Shared.hasSharedSettings:
+                        Label("広告をブロックしています", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                     case .some(true):
-                        Label("有効です", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                        Label("オフ中（広告は表示されます）", systemImage: "pause.circle.fill").foregroundStyle(.secondary)
                     case .some(false):
                         Label("まだ有効になっていません", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                         if !Self.canOpenExtensionSettings {
@@ -36,6 +38,13 @@ struct ContentView: View {
                     case nil:
                         ProgressView()
                     }
+                    if Shared.hasSharedSettings {
+                        Toggle("広告をブロック", isOn: $ads.animation())
+                            .tint(.green)
+                            .onChange(of: ads) { Shared.adsEnabled = $0; reloadSafari() }
+                    } else {
+                        Button("ルールを再読み込み") { reloadSafari() }
+                    }
                     Button {
                         openExtensionSettings()
                     } label: {
@@ -43,11 +52,6 @@ struct ContentView: View {
                     }
                     if let safariError {
                         Text(safariError).font(.footnote).foregroundStyle(.red)
-                    }
-                    if Shared.hasSharedSettings {
-                        Toggle("広告をブロック", isOn: $ads).onChange(of: ads) { Shared.adsEnabled = $0; reloadSafari() }
-                    } else {
-                        Button("ルールを再読み込み") { reloadSafari() }
                     }
                 }
 
