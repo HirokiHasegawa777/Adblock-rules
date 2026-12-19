@@ -30,9 +30,18 @@ struct ContentView: View {
                         Label("有効です", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                     case .some(false):
                         Label("まだ有効になっていません", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                        Text("「設定」→「アプリ」→「Safari」→「拡張機能」で「もぐもぐ」をオンにしてください。").font(.footnote)
+                        if !Self.canOpenExtensionSettings {
+                            Text("「設定」→「アプリ」→「Safari」→「拡張機能」で「もぐもぐ」をオンにしてください。").font(.footnote)
+                        }
                     case nil:
                         ProgressView()
+                    }
+                    if Self.canOpenExtensionSettings {
+                        Button {
+                            openExtensionSettings()
+                        } label: {
+                            Label("拡張機能の設定を開く", systemImage: "gear")
+                        }
                     }
                     if let safariError {
                         Text(safariError).font(.footnote).foregroundStyle(.red)
@@ -111,6 +120,22 @@ struct ContentView: View {
             #if FULL
             .task(id: phase) { if phase == .active { await updateRules(force: false) } }
             #endif
+        }
+    }
+
+    /// 設定アプリの拡張機能画面へ直接飛べるのは iOS 26.2 以降
+    private static var canOpenExtensionSettings: Bool {
+        if #available(iOS 26.2, *) { return true }
+        return false
+    }
+
+    private func openExtensionSettings() {
+        if #available(iOS 26.2, *) {
+            SFSafariSettings.openExtensionsSettings(forIdentifiers: [Shared.extensionID]) { error in
+                if let error {
+                    safariError = "設定を開けませんでした: \(error.localizedDescription)"
+                }
+            }
         }
     }
 
